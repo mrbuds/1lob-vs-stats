@@ -1,5 +1,7 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
-window.I18N = Object.fromEntries(`overview|Overview|Vue générale|Tổng quan|Resumen|개요|نظرة عامة
+window.I18N = Object.fromEntries(`exportData|Export data|Exporter les données|Xuất dữ liệu|Exportar datos|데이터 내보내기|تصدير البيانات
+exportHelp|All history. Import the player UID column as text in spreadsheets to preserve every digit.|Tout l’historique. Importez la colonne UID comme texte dans les tableurs pour conserver tous les chiffres.|Toàn bộ lịch sử. Nhập cột UID dưới dạng văn bản trong bảng tính để giữ nguyên mọi chữ số.|Todo el historial. Importa la columna UID como texto en hojas de cálculo para conservar todos los dígitos.|전체 기록. 모든 숫자를 보존하려면 스프레드시트에서 UID 열을 텍스트로 가져오세요.|كل السجل. استورد عمود معرف اللاعب كنص في جداول البيانات للحفاظ على جميع الأرقام.
+overview|Overview|Vue générale|Tổng quan|Resumen|개요|نظرة عامة
 leaderboard|Leaderboard|Classement|Bảng xếp hạng|Clasificación|순위표|الترتيب
 players|Players|Joueurs|Người chơi|Jugadores|플레이어|اللاعبون
 daily|Daily analysis|Analyse journalière|Phân tích theo ngày|Análisis diario|일별 분석|التحليل اليومي
