@@ -1,5 +1,11 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
-window.I18N = Object.fromEntries(`sheetAggregation|Score aggregation|Agrégation des scores|Cách tổng hợp điểm|Agregación de puntos|점수 집계|تجميع النقاط
+window.I18N = Object.fromEntries(`distRange|Min–max|Min–max|Thấp nhất–cao nhất|Mín–máx|최소–최대|الأدنى–الأعلى
+distMiddle|Middle 50% (P25–P75)|50 % centraux (P25–P75)|50% ở giữa (P25–P75)|50 % central (P25–P75)|중앙 50% (P25–P75)|الـ50٪ الوسطى (P25–P75)
+distMin|Minimum|Minimum|Thấp nhất|Mínimo|최소|الحد الأدنى
+distMax|Maximum|Maximum|Cao nhất|Máximo|최대|الحد الأعلى
+distQ1|25th percentile|25e percentile|Phân vị 25|Percentil 25|25백분위수|المئين 25
+distQ3|75th percentile|75e percentile|Phân vị 75|Percentil 75|75백분위수|المئين 75
+sheetAggregation|Score aggregation|Agrégation des scores|Cách tổng hợp điểm|Agregación de puntos|점수 집계|تجميع النقاط
 sheetCumulative|Cumulative|Cumul|Tổng cộng|Acumulado|누적|تراكمي
 sheetOfficialMean|Official weekly average|Moyenne hebdo officielle|Trung bình tuần chính thức|Media semanal oficial|공식 주간 평균|متوسط النقاط الأسبوعية الرسمية
 sheetProvisionalMean|Provisional weekly average|Moyenne hebdo provisoire|Trung bình tuần tạm tính|Media semanal provisional|잠정 주간 평균|متوسط أسبوعي مؤقت
