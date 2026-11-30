@@ -1,7 +1,7 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
 window.I18N = Object.fromEntries(`exportData|Export data|Exporter les données|Xuất dữ liệu|Exportar datos|데이터 내보내기|تصدير البيانات
 exportHelp|All history. Import the player UID column as text in spreadsheets to preserve every digit.|Tout l’historique. Importez la colonne UID comme texte dans les tableurs pour conserver tous les chiffres.|Toàn bộ lịch sử. Nhập cột UID dưới dạng văn bản trong bảng tính để giữ nguyên mọi chữ số.|Todo el historial. Importa la columna UID como texto en hojas de cálculo para conservar todos los dígitos.|전체 기록. 모든 숫자를 보존하려면 스프레드시트에서 UID 열을 텍스트로 가져오세요.|كل السجل. استورد عمود معرف اللاعب كنص في جداول البيانات للحفاظ على جميع الأرقام.
-latestImport|Latest imported week (incl. current)|Dernière semaine importée (en cours incluse)|Tuần nhập gần nhất (kể cả tuần hiện tại)|Última semana importada (incluida la actual)|최근 가져온 주(진행 중 포함)|آخر أسبوع مستورد (بما فيه الجاري)
+latestImport|Current week|Semaine en cours|Tuần hiện tại|Semana actual|이번 주|الأسبوع الحالي
 latestOfficialWeek|Latest official-score week in period|Dernière semaine avec scores officiels de la période|Tuần cuối có điểm chính thức trong kỳ|Última semana del período con puntos oficiales|기간 내 최근 공식 점수 기록 주|آخر أسبوع في الفترة بنقاط رسمية
 noneOfficial|None available|Aucune disponible|Không có|Ninguna disponible|없음|لا يوجد
 dailyOnlyNotice|Weeks without official totals contribute daily data only.|Les semaines sans scores officiels alimentent uniquement les statistiques journalières.|Tuần chưa có tổng điểm chính thức chỉ góp vào thống kê ngày.|Las semanas sin totales oficiales solo aportan datos diarios.|공식 주간 점수가 없는 주는 일일 통계에만 포함됩니다.|الأسابيع دون مجموع رسمي تدخل في الإحصاءات اليومية فقط.
@@ -18,8 +18,8 @@ from|From|Du|Từ|Desde|시작|من
 to|To|Au|Đến|Hasta|종료|إلى
 scope|Players included|Joueurs inclus|Người chơi được tính|Jugadores incluidos|포함할 플레이어|اللاعبون المشمولون
 all|All history|Tout l’historique|Toàn bộ lịch sử|Todo el historial|전체 기록|كل السجل
-last1|Latest official-score week|Dernière semaine avec scores officiels|Tuần gần nhất có điểm chính thức|Última semana con puntos oficiales|최근 공식 주간 점수 기록 주|آخر أسبوع بنقاط رسمية
-last4|Last 4 official-score weeks|4 dernières semaines avec scores officiels|4 tuần gần nhất có điểm chính thức|Últimas 4 semanas con puntos oficiales|최근 공식 점수 기록 4주|آخر 4 أسابيع بنقاط رسمية
+last1|Last week|Semaine précédente|Tuần trước|Semana pasada|지난주|الأسبوع الماضي
+last4|Last 4 weeks|4 dernières semaines|4 tuần gần nhất|Últimas 4 semanas|최근 4주|آخر 4 أسابيع
 custom|Custom|Personnalisée|Tùy chọn|Personalizado|사용자 지정|مخصص
 recent|Score in latest week of period (daily or weekly)|Score dans la dernière semaine (jour ou semaine)|Có điểm ngày hoặc tuần trong tuần cuối kỳ|Puntos diarios o semanales en la última semana del período|기간 마지막 주에 일일 또는 주간 점수 있음|نقاط يومية أو أسبوعية في آخر أسبوع من الفترة
 any|All players in period|Tous les joueurs de la période|Mọi người chơi trong kỳ|Todos los jugadores del período|기간 내 모든 플레이어|كل لاعبي الفترة
