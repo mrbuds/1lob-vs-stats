@@ -1,0 +1,27 @@
+# 1LoB VS Analytics
+
+Static, six-language dashboard for alliance VS performance. Open `docs/index.html` in a browser or serve the `docs` directory with `python -m http.server --directory docs 8000`.
+
+## Publish
+
+Requires Git and GitHub CLI (`gh`). From this directory on Windows, run `powershell -ExecutionPolicy Bypass -File .\publish.ps1`. The script creates a new public repository and configures GitHub Pages to publish from `main:/docs`. It does not overwrite an existing repository. A Git identity must be configured. GitHub may take a short while to deploy; check its Actions tab. The website URL is printed by the script.
+
+**Public access:** names, scores and stable player identifiers in the data file are publicly readable. The noindex meta tag is not authentication. Do not publish if private access is required.
+
+## Update weekly scores
+
+After publishing, run `powershell -ExecutionPolicy Bypass -File .\update.ps1` and enter an absolute CSV path when prompted. Alternatively run `python tools/import_scores.py "C:\path\weekly.csv"`, commit `docs/data/history.js`, and push. Only the normalized dataset is committed. CSVs are ignored. The importer validates headers, dates, duplicate identifiers, integers and missing values. It merges by week and player UID, preserves earlier weeks, and requires `--replace` (or `-Replace` for the update script) to overwrite changed data for an existing week. Multiple CSVs or a quoted glob are supported by the Python importer. Re-importing identical data does not change history.
+
+## Statistical definitions
+
+- The week is identified by its Monday date; daily observations are Monday–Saturday. Official weekly scores are independent of the sum of daily observations. Missing values are not zeros. No missing weekly score is reconstructed.
+- Each player is indexed by a string UID. The name displayed is the latest known name, and observed name changes retain their first observation date. The selected period limits scores, not name history.
+- Scope defaults to all players observed in the selected period. The optional recent-score scope retains players with a recorded official score in the final week of the period (including zero). It is not a membership roster. Totals and percentages are computed for the selected scope.
+- Average/median/maximum use observed scores only. Trend compares the final two selected weeks and is unavailable when the prior score is zero or missing. The rolling mean requires four consecutive available observations within the period. CV is population standard deviation divided by mean, for at least two observed weekly scores and a positive mean. Lower CV means greater stability, not necessarily better performance.
+- Goals are optional, in millions of points, and saved in the browser. Attainment denominators include known scores (including zero); missing scores are excluded. A blank or zero goal disables the rate. No alliance-wide target is assumed.
+- The heatmap compares daily scores with the configured daily target or the mean for that day among the selected players and week. It uses thresholds 40%, 70%, and 100%. Gray indicates missing. Profile comparison uses official weekly scores.
+- Scores and identifiers are not proof of activity, absence or alliance membership. Historical gaps may reflect incomplete observations.
+
+## Dependencies
+
+Plotly.js 3.3.1 (MIT), bundled locally. Native HTML/CSS/JS tables, no build step or external CDN. See `docs/assets/LICENSE-Plotly.txt`.
