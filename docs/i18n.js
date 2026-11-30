@@ -1,5 +1,13 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
-window.I18N = Object.fromEntries(`settings|Settings|Réglages|Cài đặt|Ajustes|설정|الإعدادات
+window.I18N = Object.fromEntries(`sheetAggregation|Score aggregation|Agrégation des scores|Cách tổng hợp điểm|Agregación de puntos|점수 집계|تجميع النقاط
+sheetCumulative|Cumulative|Cumul|Tổng cộng|Acumulado|누적|تراكمي
+sheetOfficialMean|Official weekly average|Moyenne hebdo officielle|Trung bình tuần chính thức|Media semanal oficial|공식 주간 평균|متوسط النقاط الأسبوعية الرسمية
+sheetProvisionalMean|Provisional weekly average|Moyenne hebdo provisoire|Trung bình tuần tạm tính|Media semanal provisional|잠정 주간 평균|متوسط أسبوعي مؤقت
+sheetDisplayedMedian|Median displayed score|Médiane des scores affichés|Trung vị điểm hiển thị|Mediana de puntos mostrados|표시 점수 중앙값|وسيط النقاط المعروضة
+sheetAverageHelp|Day columns and the weekly score show averages of recorded values only. The alliance total above remains cumulative.|Les jours et le score hebdomadaire affichent les moyennes des valeurs renseignées. Le total de l’alliance ci-dessus reste cumulé.|Các cột ngày và điểm tuần hiển thị trung bình các giá trị đã ghi. Tổng liên minh ở trên vẫn là tổng cộng.|Los días y la puntuación semanal muestran medias de los valores registrados. El total de la alianza sigue siendo acumulado.|요일과 주간 점수는 기록된 값의 평균입니다. 위의 연맹 합계는 누적입니다.|تعرض الأيام والنقاط الأسبوعية متوسط القيم المسجلة فقط. يظل مجموع التحالف أعلاه تراكمياً.
+sheetCumulativeHelp|Day columns and the weekly score show sums of recorded values only.|Les jours et le score hebdomadaire affichent les cumuls des valeurs renseignées.|Các cột ngày và điểm tuần hiển thị tổng các giá trị đã ghi.|Los días y la puntuación semanal muestran las sumas de los valores registrados.|요일과 주간 점수는 기록된 값의 합계입니다.|تعرض الأيام والنقاط الأسبوعية مجموع القيم المسجلة فقط.
+sheetAggregateHeatHelp|Colors always use the average recorded score for each weekday against the daily goal (or against other players if no goal is set). Gray = missing.|Les couleurs utilisent toujours la moyenne du jour comparée à l’objectif journalier (ou aux autres joueurs sans objectif). Gris = manquant.|Màu luôn dựa trên điểm trung bình theo thứ so với mục tiêu ngày (hoặc người chơi khác nếu không đặt mục tiêu). Xám = thiếu.|Los colores siempre usan la media de cada día frente a la meta diaria (o a otros jugadores si no hay meta). Gris = ausente.|색상은 요일별 평균을 일일 목표(목표가 없으면 다른 플레이어)와 비교합니다. 회색은 누락입니다.|تعتمد الألوان دائماً على متوسط اليوم مقارنة بالهدف اليومي (أو باللاعبين الآخرين إن لم يحدد هدف). الرمادي = مفقود.
+settings|Settings|Réglages|Cài đặt|Ajustes|설정|الإعدادات
 sheetRunningTotal|Provisional total|Total provisoire|Tổng tạm tính|Total provisional|잠정 합계|المجموع المؤقت
 sheetOfficialTotal|Official total|Total officiel|Tổng chính thức|Total oficial|공식 합계|المجموع الرسمي
 sheetSelectedWeeks|weeks selected|semaines sélectionnées|tuần đã chọn|semanas seleccionadas|선택한 주|أسابيع محددة
