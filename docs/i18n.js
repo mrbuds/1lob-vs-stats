@@ -46,6 +46,7 @@ noneOfficial|None available|Aucune disponible|Không có|Ninguna disponible|없�
 dailyOnlyNotice|Weeks without official totals contribute daily data only.|Les semaines sans scores officiels alimentent uniquement les statistiques journalières.|Tuần chưa có tổng điểm chính thức chỉ góp vào thống kê ngày.|Las semanas sin totales oficiales solo aportan datos diarios.|공식 주간 점수가 없는 주는 일일 통계에만 포함됩니다.|الأسابيع دون مجموع رسمي تدخل في الإحصاءات اليومية فقط.
 periodDailyTotal|Daily totals across selected period|Totaux journaliers sur la période|Tổng điểm theo ngày trong kỳ|Totales diarios del período seleccionado|선택 기간 요일별 합계|المجاميع اليومية للفترة المحددة
 periodDailyMean|Daily average across selected period|Moyenne journalière sur la période|Điểm trung bình theo ngày trong kỳ|Media diaria del período seleccionado|선택 기간 요일별 평균|المتوسط اليومي للفترة المحددة
+profileDailyEvolution|Daily evolution|Évolution journalière|Diễn biến theo ngày|Evolución diaria|일일 점수 변화|التطور اليومي
 latestDailyWeek|Daily scores — last week in period|Scores journaliers — dernière semaine de la période|Điểm ngày — tuần cuối kỳ|Puntos diarios — última semana del período|일일 점수 — 기간 마지막 주|النقاط اليومية — آخر أسبوع في الفترة
 overview|Overview|Vue générale|Tổng quan|Resumen|개요|نظرة عامة
 leaderboard|Leaderboard|Classement|Bảng xếp hạng|Clasificación|순위표|الترتيب
