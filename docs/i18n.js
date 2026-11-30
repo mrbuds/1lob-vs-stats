@@ -1,5 +1,29 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
-window.I18N = Object.fromEntries(`exportData|Export data|Exporter les données|Xuất dữ liệu|Exportar datos|데이터 내보내기|تصدير البيانات
+window.I18N = Object.fromEntries(`scores|Scores|Scores|Điểm VS|Puntuaciones|점수|النقاط
+sheetDaily|Daily scores|Scores journaliers|Điểm theo ngày|Puntos diarios|일일 점수|النقاط اليومية
+sheetPerformance|Performance|Performances|Hiệu suất|Rendimiento|성과|الأداء
+sheetGoals|Daily goals met|Objectifs journaliers|Mục tiêu ngày đạt|Metas diarias logradas|일일 목표 달성|الأهداف اليومية المحققة
+sheetRankChange|Rank change|Évolution du rang|Thay đổi hạng|Cambio de rango|순위 변동|تغير الترتيب
+sheetMedian|Median score|Score médian|Điểm trung vị|Puntuación mediana|중앙 점수|وسيط النقاط
+sheetExportSelection|Export selection CSV|Exporter la période CSV|Xuất kỳ CSV|Exportar período CSV|선택 기간 CSV|تصدير الفترة CSV
+sheetMeansHelp|With multiple weeks, day columns show the mean of recorded scores for each weekday.|Sur plusieurs semaines, les colonnes journalières affichent la moyenne des scores renseignés par jour de la semaine.|Với nhiều tuần, mỗi cột ngày hiển thị trung bình điểm đã ghi theo thứ.|Con varias semanas, las columnas diarias muestran la media registrada por día de la semana.|여러 주 선택 시 요일별 기록 점수의 평균을 표시합니다.|عند اختيار عدة أسابيع تعرض الأعمدة متوسط النقاط المسجلة لكل يوم من الأسبوع.
+sheetTrendHelp|For one week, change compares the previous week: official totals if available, otherwise matching recorded weekdays. For multiple weeks, change compares the last two official weeks.|Sur une semaine, évolution par rapport à la précédente : totaux officiels si disponibles, sinon jours renseignés comparables. Sur plusieurs semaines, les deux dernières semaines officielles sont comparées.|Một tuần: so với tuần trước, dùng tổng chính thức nếu có, nếu không dùng các ngày tương ứng đã ghi. Nhiều tuần: so hai tuần chính thức cuối.|Una semana: comparación con la anterior, con totales oficiales o días registrados coincidentes. Varias semanas: las dos últimas oficiales.|한 주는 이전 주와 공식 합계 또는 동일 요일 기록을 비교합니다. 여러 주는 마지막 두 공식 주를 비교합니다.|لأسبوع واحد تتم المقارنة بالأسبوع السابق بالمجموع الرسمي أو بالأيام المسجلة المتطابقة. ولعدة أسابيع تتم مقارنة آخر أسبوعين رسميين.
+sheetCalendar|VS calendar|Calendrier VS|Lịch VS|Calendario VS|VS 달력|تقويم VS
+sheetCalendarHelp|Click a week; Shift-click to select a range. Use Custom above on mobile.|Clique sur une semaine ; Maj + clic pour une plage. Sur mobile, utilise Personnalisé en haut.|Chọn tuần; Shift + nhấp để chọn khoảng. Trên điện thoại dùng Tùy chỉnh ở trên.|Pulsa una semana; Mayús + clic para un intervalo. En móvil usa Personalizado arriba.|주를 선택하고 Shift+클릭으로 범위를 선택합니다. 모바일은 위의 사용자 지정 사용.|اضغط أسبوعاً، ومع Shift لاختيار نطاق. على الهاتف استخدم مخصص أعلاه.
+sheetLatest|Latest recorded week|Dernière semaine importée|Tuần ghi nhận mới nhất|Última semana registrada|최근 기록 주|آخر أسبوع مسجّل
+sheetRecorded|Recorded sum|Cumul enregistré|Tổng đã ghi|Suma registrada|기록 합계|المجموع المسجّل
+sheetCoverage|Days recorded|Jours renseignés|Số ngày ghi nhận|Días registrados|기록 일수|الأيام المسجّلة
+sheetOfficialCoverage|Official scores recorded|Scores officiels renseignés|Điểm chính thức đã ghi|Puntos oficiales registrados|공식 점수 기록 수|النتائج الرسمية المسجّلة
+sheetOfficial|Official scores available|Scores officiels disponibles|Có điểm chính thức|Puntos oficiales disponibles|공식 점수 있음|النتائج الرسمية متاحة
+sheetProvisional|Daily data only|Données journalières uniquement|Chỉ có điểm ngày|Solo datos diarios|일일 점수만 있음|بيانات يومية فقط
+sheetMissingHelp|Dash = not recorded, not zero. Recorded sum is not the official weekly score.|Tiret = non renseigné, pas zéro. Le cumul enregistré n’est pas le score hebdomadaire officiel.|Gạch ngang = chưa ghi, không phải 0. Tổng ghi nhận không phải điểm tuần chính thức.|Guion = sin registro, no cero. La suma registrada no es el total semanal oficial.|대시 = 미기록, 0 아님. 기록 합계는 공식 주간 점수가 아닙니다.|الشرطة تعني غير مسجّل، لا صفراً. المجموع المسجّل ليس النتيجة الأسبوعية الرسمية.
+sheetIndependent|Calendar uses all players recorded in the chosen week.|Le calendrier affiche tous les joueurs référencés cette semaine.|Lịch hiển thị tất cả người chơi ghi nhận trong tuần đã chọn.|El calendario incluye todos los jugadores registrados en la semana elegida.|달력은 선택한 주에 기록된 모든 플레이어를 표시합니다.|يعرض التقويم جميع اللاعبين المسجّلين في الأسبوع المختار.
+sheetExport|Export week CSV|Exporter la semaine (CSV)|Xuất tuần CSV|Exportar semana CSV|주간 CSV 내보내기|تصدير الأسبوع CSV
+sheetPositionHelp|# = rank among all recorded players by|# = rang parmi tous les joueurs référencés selon|# = hạng trong toàn bộ người chơi ghi nhận theo|# = puesto entre todos los jugadores registrados por|# = 전체 기록 플레이어 중 순위 기준|# = الترتيب بين جميع اللاعبين المسجّلين حسب
+sheetTotalsHelp|Totals and recorded counts cover the full week, not just search results.|Les totaux et compteurs concernent la semaine entière, pas seulement la recherche.|Tổng và số lượng ghi nhận tính cả tuần, không chỉ kết quả tìm kiếm.|Los totales y recuentos abarcan toda la semana, no solo la búsqueda.|합계와 기록 수는 검색 결과가 아닌 전체 주 기준입니다.|المجاميع والأعداد تخص الأسبوع كاملاً، لا نتائج البحث فقط.
+sheetHistory|Historical daily analysis|Analyse journalière historique|Phân tích ngày theo lịch sử|Análisis diario histórico|일별 기록 분석|التحليل اليومي التاريخي
+sheetHistoryHelp|These charts follow the period and player filters above, not the calendar.|Ces graphiques suivent les filtres de période et de joueurs en haut, pas le calendrier.|Các biểu đồ theo bộ lọc kỳ và người chơi phía trên, không theo lịch.|Estos gráficos siguen los filtros de período y jugadores de arriba, no el calendario.|그래프는 달력이 아닌 상단 기간 및 플레이어 필터를 따릅니다.|تتبع هذه الرسوم مرشحات الفترة واللاعبين أعلاه، لا التقويم.
+exportData|Export data|Exporter les données|Xuất dữ liệu|Exportar datos|데이터 내보내기|تصدير البيانات
 exportHelp|All history. Import the player UID column as text in spreadsheets to preserve every digit.|Tout l’historique. Importez la colonne UID comme texte dans les tableurs pour conserver tous les chiffres.|Toàn bộ lịch sử. Nhập cột UID dưới dạng văn bản trong bảng tính để giữ nguyên mọi chữ số.|Todo el historial. Importa la columna UID como texto en hojas de cálculo para conservar todos los dígitos.|전체 기록. 모든 숫자를 보존하려면 스프레드시트에서 UID 열을 텍스트로 가져오세요.|كل السجل. استورد عمود معرف اللاعب كنص في جداول البيانات للحفاظ على جميع الأرقام.
 latestImport|Current week|Semaine en cours|Tuần hiện tại|Semana actual|이번 주|الأسبوع الحالي
 latestOfficialWeek|Latest official-score week in period|Dernière semaine avec scores officiels de la période|Tuần cuối có điểm chính thức trong kỳ|Última semana del período con puntos oficiales|기간 내 최근 공식 점수 기록 주|آخر أسبوع في الفترة بنقاط رسمية
@@ -61,7 +85,7 @@ week|Week|Semaine|Tuần|Semana|주|أسبوع
 meanDaily|Daily mean|Moyenne journalière|Trung bình ngày|Media diaria|일일 평균|المتوسط اليومي
 rankEvolution|Rank evolution|Évolution du rang|Diễn biến hạng|Evolución del rango|순위 변화|تطور الترتيب
 scoreDistribution|Latest score distribution|Distribution des derniers scores|Phân bố điểm tuần cuối|Distribución de últimas puntuaciones|최근 점수 분포|توزيع آخر النقاط
-lastSeen|Last official-score week|Dernière semaine avec score officiel|Tuần cuối có điểm chính thức|Última semana con puntos oficiales|마지막 공식 주간 점수 기록 주|آخر أسبوع بنقاط رسمية
+lastSeen|Last recorded score|Dernier score renseigné|Điểm ghi nhận cuối|Último punto registrado|최근 점수 기록|آخر نقطة مسجلة
 missingWeeks|Missing weekly scores|Scores hebdo manquants|Thiếu điểm tuần|Puntuaciones semanales ausentes|누락 주간 점수|نقاط أسبوعية مفقودة
 record|Record|Record|Kỷ lục|Récord|최고 기록|الرقم القياسي
 rolling|4-week rolling average|Moyenne glissante 4 semaines|Trung bình trượt 4 tuần|Media móvil de 4 semanas|4주 이동평균|متوسط متحرك 4 أسابيع

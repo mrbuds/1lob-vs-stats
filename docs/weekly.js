@@ -1,0 +1,70 @@
+/* One calendar, one score table, three fixed views. */
+let sheetMode='daily', sheetQuery='', sheetHeat=true, sheetSorts={}, sheetAnchor='', sheetScroll=0;
+const sheetModes=['daily','performance','activity'];
+const sheetDefaults={daily:{key:'score',asc:false},performance:{key:'avg',asc:false},activity:{key:'dailyHit',asc:false}};
+function sheetReset(){sheetMode='daily';sheetQuery='';sheetHeat=true;sheetSorts={};sheetAnchor='';sheetScroll=0;}
+function sheetInit(){sheetReset();sheetMode=sheetModes.includes(prefs.sheetMode)?prefs.sheetMode:prefs.tab==='activity'?'activity':prefs.tab==='leaderboard'?'performance':'daily';sheetQuery=typeof prefs.sheetQuery==='string'?prefs.sheetQuery:typeof prefs.search==='string'?prefs.search:'';sheetHeat=prefs.sheetHeat!==false;for(const m of sheetModes){const s=prefs.sheetSorts?.[m];if(typeof s?.key==='string'&&typeof s.asc==='boolean')sheetSorts[m]=s;}}
+function sheetSettings(){return {sheetMode,sheetQuery,sheetHeat,sheetSorts};}
+function sheetDate(d,n){return new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10)}
+function sheetCalendar(c){
+  const now=currentMonday(), first=dates[0]||now, last=[now,dates.at(-1)||now].sort().at(-1), earliest=first.slice(0,7), latest=sheetDate(last,6).slice(0,7), available=new Set(dates), selectedWeeks=new Set(c.ds), weekdays=[...dayNames(),new Intl.DateTimeFormat(lang,{weekday:'short',timeZone:'UTC'}).format(new Date('2026-01-11T00:00:00Z'))];
+  let month=new Date(latest+'-01T00:00:00Z'), html='';
+  while(month.toISOString().slice(0,7)>=earliest){
+    const y=month.getUTCFullYear(),m=month.getUTCMonth(), monthKey=month.toISOString().slice(0,7),label=new Intl.DateTimeFormat(lang,{month:'long',year:'numeric',timeZone:'UTC'}).format(month);
+    const start=sheetDate(month.toISOString().slice(0,10),-(month.getUTCDay()+6)%7), end=new Date(Date.UTC(y,m+1,0)).toISOString().slice(0,10);
+    html+=`<section class="sheet-month"><h3>${esc(label)}</h3><div class="sheet-calendar-grid">${weekdays.map(d=>`<span class="sheet-weekday">${esc(d)}</span>`).join('')}`;
+    for(let monday=start;monday<=end;monday=sheetDate(monday,7)){
+      const active=selectedWeeks.has(monday)||($('period').value==='latestImport'&&monday===now), current=monday===now, recorded=available.has(monday), usable=recorded||current;
+      for(let i=0;i<7;i++){
+        const d=sheetDate(monday,i),inside=d.slice(0,7)===monthKey,text=fmt(Number(d.slice(-2)),0);
+        if(!inside){html+='<span></span>';continue;}
+        if(usable)html+=`<button class="sheet-day ${active?'chosen':''} ${current?'current':''} ${i===6?'rest':''}" data-sheet-week="${monday}" aria-pressed="${active}" aria-label="${esc(t('week')+' '+date(monday)+' – '+date(sheetDate(monday,6)))}" title="${esc(date(monday)+' – '+date(sheetDate(monday,6)))}">${text}</button>`;
+        else html+=`<span class="sheet-day unavailable">${text}</span>`;
+      }
+    }
+    html+='</div></section>';month=new Date(Date.UTC(y,m-1,1));
+  }
+  return html;
+}
+function sheetRanks(rows,key){const ordered=rows.filter(r=>r[key]!=null).sort((a,b)=>b[key]-a[key]);let prior=null,rank=0;return new Map(ordered.map((r,i)=>{const v=r[key];if(i===0||v!==prior)rank=i+1;prior=v;return [r.id,rank]}));}
+function sheetData(c){
+ const single=c.ds.length===1, official=c.weeklyDates.length>0, denominator=total(c.stats.flatMap(p=>p.scores));
+ return c.stats.map(p=>{const recorded=valid(p.days), lastRow=p.rows.filter(Boolean).at(-1), officialTotal=total(p.scores), recordedTotal=total(recorded), lastSeen=c.ds.filter((_,i)=>hasScore(p.rows[i])).at(-1)??null;
+  const daily=Array.from({length:6},(_,i)=>single?p.rows[0]?.daily[i]??null:p.dayMeans[i]);
+  const sameWeek=single?W.find(w=>w.start===sheetDate(c.ds[0],-7)):null, prior=sameWeek?.rows.find(r=>r.id===p.id), row=p.rows[0];
+  const comparable=single&&row&&prior?row.daily.flatMap((v,i)=>v!=null&&prior.daily[i]!=null?[[v,prior.daily[i]]]:[]):[];
+  const dailyTrend=single&&comparable.length?delta(sum(comparable.map(v=>v[0])),sum(comparable.map(v=>v[1]))):null;
+  const trend=single?(row?.weekly!=null&&prior?.weekly!=null?delta(row.weekly,prior.weekly):dailyTrend):p.trend;
+  const rankChange=single?(row?.rank!=null&&prior?.rank!=null?prior.rank-row.rank:null):null;
+  return {...p,name:lastRow?.name??p.name,...Object.fromEntries(daily.map((v,i)=>['d'+i,v])),recordedTotal,officialTotal,score:single?(official?officialTotal:recordedTotal):recordedTotal,coverage:recorded.length,goals:c.dg>0?recorded.filter(v=>v>=c.dg).length:null,lastSeen,trend,rankChange,share:denominator>0&&officialTotal!=null?officialTotal/denominator:null};
+ });
+}
+function weeklySheet(c){
+ const single=c.ds.length===1, official=c.weeklyDates.length>0, rows=sheetData(c), daily=dayNames(), dailyKeys=daily.map((_,i)=>'d'+i), label=c.ds.length?date(c.ds[0])+' – '+date(sheetDate(c.ds.at(-1),5)):t('empty');
+ const keyLabel=k=>dailyKeys.includes(k)?daily[Number(k[1])]:t(({name:'player',recordedTotal:'sheetRecorded',officialTotal:'weekly',coverage:'sheetCoverage',goals:'sheetGoals',rankChange:'sheetRankChange'})[k]||k);
+ const keys=sheetMode==='daily'?['name',...dailyKeys,'recordedTotal','officialTotal','rank','goals']:sheetMode==='performance'?['name','rank','officialTotal','avg','median','best','trend',...(single?['rankChange']:[]),'share','weeklyEvolution']:['name','lastSeen','coverage','goals','dailyHit','weeks','missingWeeks','weeklyHit','regularity'];
+ const scoreKey=sheetMode==='daily'?'score':sheetMode==='performance'?(official?'avg':'recordedTotal'):'dailyHit';
+ let sort=sheetSorts[sheetMode]||sheetDefaults[sheetMode];if(!keys.includes(sort.key)&&sort.key!=='score')sort={key:scoreKey,asc:false};
+ if(!official&&sheetMode==='performance'){keys.splice(2,0,'recordedTotal');if(sort.key==='avg')sort={key:'recordedTotal',asc:false};}
+ const modeLabels={daily:'sheetDaily',performance:'sheetPerformance',activity:'activity'};
+ const dailyTotals=dailyKeys.map(k=>total(rows.map(r=>r[k]))), dayMeans=dailyKeys.map(k=>avg(rows.map(r=>r[k]))), participants=rows.filter(r=>r.coverage||r.officialTotal!=null).length;
+ $('view').innerHTML=`<div class="sheet-layout"><aside class="panel sheet-sidebar"><h2>${esc(t('sheetCalendar'))}</h2><p class="hint">${esc(t('sheetCalendarHelp'))}</p><div class="sheet-calendar-tools sheet-shortcuts">${['latestImport','last1','last4','all'].map(k=>`<button data-sheet-period="${k}" class="${$('period').value===k?'active':''}">${esc(t(k))}</button>`).join('')}</div><div class="sheet-calendars">${sheetCalendar(c)}</div></aside><section class="panel sheet-main"><div class="sheet-modes" role="group" aria-label="${esc(t('scores'))}">${sheetModes.map(m=>`<button data-sheet-mode="${m}" aria-pressed="${sheetMode===m}" class="${sheetMode===m?'active':''}">${esc(t(modeLabels[m]))}</button>`).join('')}</div><h2>${esc(label)} <span class="sheet-status">${esc(c.ds.length?(official?t('sheetOfficial'):t('sheetProvisional')):'')}</span></h2><div class="cards sheet-cards">${metric('participants',fmt(participants,0)+' / '+fmt(rows.length,0))}${metric('sheetRecorded',compact(total(rows.map(r=>r.recordedTotal))))}${metric('weekly',compact(total(rows.map(r=>r.officialTotal))))}${metric('sheetMedian',compact(med(rows.map(r=>official?r.officialTotal:r.recordedTotal))))}</div><div class="tools"><input id="sheetSearch" placeholder="${esc(t('search'))}" aria-label="${esc(t('search'))}" value="${esc(sheetQuery)}"><span class="subtle" id="sheetCount"></span>${sheetMode==='daily'?`<label class="sheet-check"><input type="checkbox" id="sheetHeat" ${sheetHeat?'checked':''}> ${esc(t('heatmap'))}</label>`:''}<button id="sheetCsv" ${c.ds.length?'':'disabled'}>${esc(t('sheetExportSelection'))}</button></div><p class="hint">${esc(t('sheetMissingHelp'))} ${sheetMode==='daily'&&sheetHeat?esc(t('heatHelp')):''} ${!single&&sheetMode==='daily'?esc(t('sheetMeansHelp')):''} ${sheetMode==='performance'?esc(t('sheetTrendHelp')):''} ${sheetMode==='activity'?esc(t('cvHelp')):''}</p><p class="hint" id="sheetRankHelp"></p><div class="tablewrap sheet-tablewrap"><table class="sheet-table" id="sheetTable"><thead><tr><th scope="col">#</th>${keys.map(k=>`<th scope="col">${k==='weeklyEvolution'?esc(keyLabel(k)):`<button data-sheet-sort="${k}">${esc(keyLabel(k))}</button>`}</th>`).join('')}</tr></thead><tbody id="sheetBody"></tbody>${sheetMode==='daily'&&single?`<tfoot><tr><td>—</td><td>${esc(t('total'))}</td>${dailyTotals.map((v,i)=>`<td>${compact(v)}<small>${fmt(rows.filter(r=>r[dailyKeys[i]]!=null).length,0)}/${fmt(rows.length,0)}</small></td>`).join('')}<td>${compact(total(rows.map(r=>r.recordedTotal)))}</td><td>${compact(total(rows.map(r=>r.officialTotal)))}</td><td>—</td><td>—</td></tr></tfoot>`:''}</table></div>${sheetMode==='daily'&&single?`<p class="hint">${esc(t('sheetTotalsHelp'))}</p>`:''}</section></div>`;
+ const ascKeys=['name','rank','regularity','missingWeeks'];
+ function draw(){
+  const k=sort.key==='score'?(single&&official?'officialTotal':'recordedTotal'):sort.key, rankKey=keys.includes(k)&&!['name','rank','lastSeen','coverage','missingWeeks','regularity','weeklyEvolution'].includes(k)?k:scoreKey==='score'?(single&&official?'officialTotal':'recordedTotal'):scoreKey;
+  const ranks=sheetRanks(rows,rankKey),list=rows.filter(r=>matches(r,sheetQuery));
+  list.sort((a,b)=>{let x=a[k],y=b[k];if(x==null||y==null)return x==null?(y==null?a.name.localeCompare(b.name,lang):1):-1;return (sort.asc?1:-1)*(typeof x==='string'?x.localeCompare(y,lang):x-y)||a.name.localeCompare(b.name,lang)});
+  $('sheetCount').textContent=fmt(list.length,0)+' / '+fmt(rows.length,0);$('sheetRankHelp').textContent=t('sheetPositionHelp')+' '+keyLabel(rankKey)+'.';
+  $('sheetTable').querySelectorAll('[data-sheet-sort]').forEach(b=>{const active=b.dataset.sheetSort===k;b.textContent=keyLabel(b.dataset.sheetSort)+(active?(sort.asc?' ↑':' ↓'):'');b.parentElement.setAttribute('aria-sort',active?(sort.asc?'ascending':'descending'):'none')});
+  function cell(r,k){const v=r[k];if(k==='name')return playerLink(r);if(k==='weeklyEvolution')return spark(r.scores);if(k==='lastSeen')return v?date(v):'—';if(k==='goals')return v==null?'—':fmt(v,0)+' / '+fmt(r.coverage,0);if(k==='coverage')return fmt(v,0)+' / '+fmt(c.ds.length*6,0);if(['rank','weeks','missingWeeks'].includes(k))return fmt(v,0);if(k==='rankChange')return v==null?'—':(v>0?'+':'')+fmt(v,0);if(['trend','share','regularity','weeklyHit','dailyHit'].includes(k))return pct(v);return compact(v);}
+  $('sheetBody').innerHTML=list.length?list.map(r=>`<tr><td>${fmt(ranks.get(r.id),0)}</td>${keys.map(k=>{const i=dailyKeys.indexOf(k),v=r[k],ratio=i<0||v==null?null:c.dg>0?v/c.dg:dayMeans[i]>0?v/dayMeans[i]:1,color=ratio==null?'':ratio>=1?'#185c4c':ratio>=.7?'#69602b':ratio>=.4?'#81502f':'#782e3a';return `<td class="${k==='name'?'sheet-name':v==null?'sheet-missing':''} ${['trend','rankChange'].includes(k)&&v!=null?(v>=0?'positive':'negative'):''}" ${sheetHeat&&color?`style="background:${color}"`:''} ${i>=0&&v!=null?`title="${esc(fmt(v,0)+(sheetHeat?' · '+pct(ratio):''))}"`:''}>${cell(r,k)}</td>`}).join('')}</tr>`).join(''):`<tr><td colspan="${keys.length+1}">${esc(t('empty'))}</td></tr>`;sheetSorts[sheetMode]=sort;saveSettings();
+ }
+ function rememberScroll(){sheetScroll=document.querySelector('.sheet-calendars').scrollTop;}
+ $('sheetSearch').oninput=e=>{sheetQuery=e.target.value;draw()};if($('sheetHeat'))$('sheetHeat').onchange=e=>{sheetHeat=e.target.checked;draw()};
+ $('sheetTable').onclick=e=>{const b=e.target.closest('[data-sheet-sort]');if(!b)return;const k=b.dataset.sheetSort,active=sort.key===k||(sort.key==='score'&&k===(single&&official?'officialTotal':'recordedTotal'));sort={key:k,asc:active?!sort.asc:ascKeys.includes(k)};draw()};
+ document.querySelectorAll('[data-sheet-mode]').forEach(b=>b.onclick=()=>{rememberScroll();sheetMode=b.dataset.sheetMode;render()});
+ document.querySelectorAll('[data-sheet-period]').forEach(b=>b.onclick=()=>{sheetScroll=0;sheetAnchor='';$('period').value=b.dataset.sheetPeriod;render()});
+ document.querySelectorAll('[data-sheet-week]').forEach(b=>b.onclick=e=>{rememberScroll();const w=b.dataset.sheetWeek;if(w===currentMonday()&&!dates.includes(w)){$('period').value='latestImport';sheetAnchor='';}else{const anchor=e.shiftKey&&dates.includes(sheetAnchor)?sheetAnchor:w;sheetAnchor=anchor;$('period').value='custom';$('from').value=[anchor,w].sort()[0];$('to').value=[anchor,w].sort()[1];}render()});
+ $('sheetCsv').onclick=()=>{const url=URL.createObjectURL(new Blob([exportHistoryCsv(c.weeks)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='1lob-vs-selection.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ draw();const scroller=document.querySelector('.sheet-calendars');scroller.scrollTop=sheetScroll;const chosen=scroller.querySelector('.sheet-day.chosen');if(chosen&&sheetScroll===0){const offset=chosen.getBoundingClientRect().top-scroller.getBoundingClientRect().top;if(offset>scroller.clientHeight)scroller.scrollTop=offset-40;}scroller.onscroll=()=>{sheetScroll=scroller.scrollTop;};
+}
