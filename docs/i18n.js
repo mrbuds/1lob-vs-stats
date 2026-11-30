@@ -1,6 +1,13 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
 window.I18N = Object.fromEntries(`exportData|Export data|Exporter les données|Xuất dữ liệu|Exportar datos|데이터 내보내기|تصدير البيانات
 exportHelp|All history. Import the player UID column as text in spreadsheets to preserve every digit.|Tout l’historique. Importez la colonne UID comme texte dans les tableurs pour conserver tous les chiffres.|Toàn bộ lịch sử. Nhập cột UID dưới dạng văn bản trong bảng tính để giữ nguyên mọi chữ số.|Todo el historial. Importa la columna UID como texto en hojas de cálculo para conservar todos los dígitos.|전체 기록. 모든 숫자를 보존하려면 스프레드시트에서 UID 열을 텍스트로 가져오세요.|كل السجل. استورد عمود معرف اللاعب كنص في جداول البيانات للحفاظ على جميع الأرقام.
+latestImport|Latest imported week (incl. current)|Dernière semaine importée (en cours incluse)|Tuần nhập gần nhất (kể cả tuần hiện tại)|Última semana importada (incluida la actual)|최근 가져온 주(진행 중 포함)|آخر أسبوع مستورد (بما فيه الجاري)
+latestOfficialWeek|Latest official-score week in period|Dernière semaine avec scores officiels de la période|Tuần cuối có điểm chính thức trong kỳ|Última semana del período con puntos oficiales|기간 내 최근 공식 점수 기록 주|آخر أسبوع في الفترة بنقاط رسمية
+noneOfficial|None available|Aucune disponible|Không có|Ninguna disponible|없음|لا يوجد
+dailyOnlyNotice|Weeks without official totals contribute daily data only.|Les semaines sans scores officiels alimentent uniquement les statistiques journalières.|Tuần chưa có tổng điểm chính thức chỉ góp vào thống kê ngày.|Las semanas sin totales oficiales solo aportan datos diarios.|공식 주간 점수가 없는 주는 일일 통계에만 포함됩니다.|الأسابيع دون مجموع رسمي تدخل في الإحصاءات اليومية فقط.
+periodDailyTotal|Daily totals across selected period|Totaux journaliers sur la période|Tổng điểm theo ngày trong kỳ|Totales diarios del período seleccionado|선택 기간 요일별 합계|المجاميع اليومية للفترة المحددة
+periodDailyMean|Daily average across selected period|Moyenne journalière sur la période|Điểm trung bình theo ngày trong kỳ|Media diaria del período seleccionado|선택 기간 요일별 평균|المتوسط اليومي للفترة المحددة
+latestDailyWeek|Daily scores — last week in period|Scores journaliers — dernière semaine de la période|Điểm ngày — tuần cuối kỳ|Puntos diarios — última semana del período|일일 점수 — 기간 마지막 주|النقاط اليومية — آخر أسبوع في الفترة
 overview|Overview|Vue générale|Tổng quan|Resumen|개요|نظرة عامة
 leaderboard|Leaderboard|Classement|Bảng xếp hạng|Clasificación|순위표|الترتيب
 players|Players|Joueurs|Người chơi|Jugadores|플레이어|اللاعبون
@@ -11,10 +18,10 @@ from|From|Du|Từ|Desde|시작|من
 to|To|Au|Đến|Hasta|종료|إلى
 scope|Players included|Joueurs inclus|Người chơi được tính|Jugadores incluidos|포함할 플레이어|اللاعبون المشمولون
 all|All history|Tout l’historique|Toàn bộ lịch sử|Todo el historial|전체 기록|كل السجل
-last1|Latest week|Dernière semaine|Tuần mới nhất|Última semana|최근 주|آخر أسبوع
-last4|Last 4 weeks|4 dernières semaines|4 tuần gần nhất|Últimas 4 semanas|최근 4주|آخر 4 أسابيع
+last1|Latest official-score week|Dernière semaine avec scores officiels|Tuần gần nhất có điểm chính thức|Última semana con puntos oficiales|최근 공식 주간 점수 기록 주|آخر أسبوع بنقاط رسمية
+last4|Last 4 official-score weeks|4 dernières semaines avec scores officiels|4 tuần gần nhất có điểm chính thức|Últimas 4 semanas con puntos oficiales|최근 공식 점수 기록 4주|آخر 4 أسابيع بنقاط رسمية
 custom|Custom|Personnalisée|Tùy chọn|Personalizado|사용자 지정|مخصص
-recent|Score in latest week of period|Score en dernière semaine de la période|Có điểm trong tuần cuối kỳ|Puntuación en la última semana del período|기간 마지막 주 점수 있음|لديهم نقاط في آخر أسبوع من الفترة
+recent|Score in latest week of period (daily or weekly)|Score dans la dernière semaine (jour ou semaine)|Có điểm ngày hoặc tuần trong tuần cuối kỳ|Puntos diarios o semanales en la última semana del período|기간 마지막 주에 일일 또는 주간 점수 있음|نقاط يومية أو أسبوعية في آخر أسبوع من الفترة
 any|All players in period|Tous les joueurs de la période|Mọi người chơi trong kỳ|Todos los jugadores del período|기간 내 모든 플레이어|كل لاعبي الفترة
 dailyGoal|Daily goal (M)|Objectif journalier (M)|Mục tiêu ngày (M)|Meta diaria (M)|일일 목표 (백만)|الهدف اليومي (مليون)
 weeklyGoal|Weekly goal (M)|Objectif hebdo (M)|Mục tiêu tuần (M)|Meta semanal (M)|주간 목표 (백만)|الهدف الأسبوعي (مليون)
@@ -54,7 +61,7 @@ week|Week|Semaine|Tuần|Semana|주|أسبوع
 meanDaily|Daily mean|Moyenne journalière|Trung bình ngày|Media diaria|일일 평균|المتوسط اليومي
 rankEvolution|Rank evolution|Évolution du rang|Diễn biến hạng|Evolución del rango|순위 변화|تطور الترتيب
 scoreDistribution|Latest score distribution|Distribution des derniers scores|Phân bố điểm tuần cuối|Distribución de últimas puntuaciones|최근 점수 분포|توزيع آخر النقاط
-lastSeen|Last scored week|Dernière semaine renseignée|Tuần cuối có điểm|Última semana registrada|마지막 기록 주|آخر أسبوع مسجل
+lastSeen|Last official-score week|Dernière semaine avec score officiel|Tuần cuối có điểm chính thức|Última semana con puntos oficiales|마지막 공식 주간 점수 기록 주|آخر أسبوع بنقاط رسمية
 missingWeeks|Missing weekly scores|Scores hebdo manquants|Thiếu điểm tuần|Puntuaciones semanales ausentes|누락 주간 점수|نقاط أسبوعية مفقودة
 record|Record|Record|Kỷ lục|Récord|최고 기록|الرقم القياسي
 rolling|4-week rolling average|Moyenne glissante 4 semaines|Trung bình trượt 4 tuần|Media móvil de 4 semanas|4주 이동평균|متوسط متحرك 4 أسابيع
