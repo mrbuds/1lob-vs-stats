@@ -12,6 +12,10 @@ Requires Git and GitHub CLI (`gh`). From this directory on Windows, run `powersh
 
 After publishing, run `powershell -ExecutionPolicy Bypass -File .\update.ps1` and enter an absolute CSV path when prompted. Alternatively run `python tools/import_scores.py "C:\path\weekly.csv"`, commit `docs/data/history.js`, and push. Only the normalized dataset is committed. CSVs are ignored. The importer validates headers, dates, duplicate identifiers, integers and missing values. It merges by week and player UID, preserves earlier weeks, and requires `--replace` (or `-Replace` for the update script) to overwrite changed data for an existing week. Multiple CSVs or a quoted glob are supported by the Python importer. Re-importing identical data does not change history.
 
+## Data validation
+
+Every push to `main` runs `.github/workflows/deploy.yml`: `tools/validate_history.py` checks `docs/data/history.js` (format, Monday-dated sorted weeks, unique player IDs, integer scores) and compares it with the previous version. A removed week or invalid data fails the run and the site is not deployed; the previous version stays online and GitHub emails a failure notice. A sharp drop in players or a change to an older week only produces a warning. Requires GitHub Pages source set to "GitHub Actions". Run locally with `python tools/validate_history.py [--previous old.js]`.
+
 ## Statistical definitions
 
 - The week is identified by its Monday date; daily observations are Monday–Saturday. Official weekly scores are independent of the sum of daily observations. Missing values are not zeros. No missing weekly score is reconstructed.
