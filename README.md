@@ -18,7 +18,9 @@ Every push to `main` runs `.github/workflows/deploy.yml`: `tools/validate_histor
 
 ## Leagues and week tags
 
-`docs/data/config.js` is edited by hand by the repository owner (on GitHub: open the file, click the pencil, commit). LWMap never writes it.
+Push/save marks are set in LWMap (VS page → "Semaines push / save"), stored in its `progression.sqlite3` (table `vs_week_tags`) and published as `docs/data/tags.js` (`window.VS_TAGS = {"schema":1,"weeks":{"2026-11-16":{"tag":"push","note":"…"}}}`); saving starts a GitHub sync. LWMap's table is the whole truth: a mark removed there disappears online.
+
+`docs/data/config.js` is edited by hand by the repository owner (on GitHub: open the file, click the pencil, commit). LWMap never writes it. Its `weekTags` remain a manual fallback; `tags.js` wins for the same week.
 
 ```js
 window.VS_CONFIG = {
@@ -30,9 +32,28 @@ window.VS_CONFIG = {
 };
 ```
 
-- `league.starts`: Monday of a league start. Leagues then repeat every `weeks` weeks. Add another date only if the cycle is reset (for example after a season break). Leagues are numbered from the first start.
+- `league.starts`: Monday of a league start, used only for weeks outside the leagues read in game (`league.js`). Leagues then repeat every `weeks` weeks.
 - `weekTags`: Monday of the week → `push` or `save`, with an optional note. Keep the JSON valid (double quotes, no trailing comma); the validation workflow refuses an invalid file and the site keeps its previous version.
 - The dashboard shows league/week numbers in the calendar, table titles, chart axes and player history, shades tagged weeks on weekly charts, adds a "Weekly totals by league" chart, and offers Current league, Previous league, Push weeks and Save weeks shortcuts. Tags never change how scores are computed.
+
+## League data (`docs/data/league.js`)
+
+Written by LWMap (`lwmap/modules/vs/vs_league.py`, published with `history.js` by `vs_github.py`), from the game's own league screen data (`DataCenter.LeagueMatchManager`). LWMap keeps every league it has seen in the `vs_league` table of its `progression.sqlite3`; `league.js` keeps every published league.
+
+```js
+window.VS_LEAGUE = {"schema": 1, "seasons": [{
+  "season": 39, "start": "2026-11-16", "weeks": 4, "week": 3, "group": "27_3_1",
+  "up": 0, "down": 5, "own": "<our alliance id>", "observed": "2026-12-01T09:44Z",
+  "alliances": [{"id": "…", "server": 1670, "tag": "HOT4", "name": "…", "rank": 1, "position": 1, "move": 0, "results": [1, 1], "wins": 2}],
+  "duels": {"2": [[{"id": "…", "tag": "1LoB", "days": 6, "points": 13, "score": 12889452312}, {"…": "opponent"}]]}
+}]};
+```
+
+- A league seen only as "previous league" has standings but no `duels`.
+- Weeks inside a known league use its real number and dates everywhere on the dashboard; other weeks fall back to `config.js` (`league.starts`), numbered from the first known league.
+- League format: week 1 is drawn at random (`position`, draw slot) and pairs 1-2, 3-4…; each later week pairs, inside each group of identical results so far, the alliances in draw order. Places follow that tree (week-1 result first, then draw order). Relegation and promotion count wins: with 16 alliances over 4 weeks exactly 1 + 4 alliances finish with 0 or 1 win, the 5 relegated places (league 38 confirmed it, `move` = game `upOrDown`, 2 = relegated). Hence "safe from 2 wins".
+- The League tab shows our duels (duel points, 7 of 13 win a duel; next opponent for each own result, assuming current point leads hold), the group standings with draw slot and status (safe / at risk / relegated / promoted), duel points, days won and average alliance score (finished weeks only), group strength, top players over the league weeks, every duel of the group and the league history.
+- Validation refuses an invalid `league.js` or a league removed from it.
 
 ## Statistical definitions
 

@@ -21,3 +21,24 @@
 .sheet-league.tag-save,.week-tag.tag-save{background:rgba(119,169,255,.18);border-color:#4f6fa8;color:#9dc0ff}
 .week-tag{display:inline-block;border:1px solid;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;vertical-align:middle}
 .sheet-league-info{font-size:12px;font-weight:500;color:var(--muted);margin-inline-start:8px}
+/* League tab */
+.league-tag{display:inline-block;min-width:38px;font-weight:700;color:var(--accent)}
+.league-table td,.league-table th{white-space:nowrap}.center{text-align:center}.num{text-align:end;font-variant-numeric:tabular-nums}
+.league-table tr.own td,.duel-table tr.own td,table tr.own td{background:rgba(100,216,206,.10)}
+.zone-down td:first-child,.league-legend .zone-down,td.zone-down{box-shadow:inset 3px 0 0 #c25563}
+.zone-up td:first-child,.league-legend .zone-up,td.zone-up{box-shadow:inset 3px 0 0 #4fb38a}
+.league-legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-bottom:8px}.league-legend span{padding-inline-start:8px}
+.result{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700}
+.result.win{background:#185c4c;color:#9ff0d2}.result.loss{background:#5c2330;color:#ffb3bd}.result.live{background:#3a4a24;color:#e5f29a}.result.none{color:#5b6f88}
+.duel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.duel-card{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;background:#101826}
+.duel-card.won{border-color:#2f7d64}.duel-card.lost{border-color:#7d3341}.duel-card.inProgress{border-color:#6b7a3a}
+.duel-card header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.duel-state{margin-inline-start:auto;font-size:11px;color:var(--muted)}
+.duel-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;font-size:12px}.duel-vs span:last-child{text-align:end}.duel-vs b{font-size:18px}
+.duel-scores{display:flex;justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums}
+.duel-table{width:100%}.duel-table td{font-size:12px}.duel-table .winner{font-weight:650}
+button.link{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font:inherit;justify-self:start}
+.league-status{display:inline-block;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:650;border:1px solid}
+.status-safe{color:#9ff0d2;border-color:#2f7d64;background:rgba(47,125,100,.18)}.status-risk{color:#f2d073;border-color:#8a7230;background:rgba(138,114,48,.18)}
+.status-down{color:#ffb3bd;border-color:#7d3341;background:rgba(125,51,65,.2)}.status-up{color:#9dc0ff;border-color:#4f6fa8;background:rgba(79,111,168,.2)}
+.duel-next{font-size:12px;line-height:1.7;margin:0}

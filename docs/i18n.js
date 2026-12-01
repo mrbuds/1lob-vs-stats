@@ -1,5 +1,45 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
-window.I18N = Object.fromEntries(`league|League|Ligue|Giải|Liga|리그|الدوري
+window.I18N = Object.fromEntries(`duelSecured|7 points reached: duel won|7 points atteints : duel gagné|Đã đạt 7 điểm: thắng trận|7 puntos alcanzados: duelo ganado|7점 달성: 대결 승리|تم بلوغ 7 نقاط: فوز بالمواجهة
+duelMissing|{n} points to go (7 to win)|Encore {n} points (7 pour gagner)|Còn {n} điểm (cần 7 để thắng)|Faltan {n} puntos (7 para ganar)|{n}점 남음 (7점이면 승리)|تبقى {n} نقاط (7 للفوز)
+drawPosition|Draw|Tirage|Bốc thăm|Sorteo|추첨|القرعة
+drawPositionHelp|Week-1 draw position; it orders every later pairing.|Position du tirage de la semaine 1 ; elle ordonne tous les appariements suivants.|Vị trí bốc thăm tuần 1; quyết định thứ tự ghép cặp sau đó.|Posición del sorteo de la semana 1; ordena los emparejamientos siguientes.|1주차 추첨 순서이며 이후 모든 대진 순서를 정합니다.|موقع القرعة في الأسبوع الأول؛ يحدد ترتيب المواجهات التالية.
+status|Status|Statut|Trạng thái|Estado|상태|الحالة
+status_safe|Safe|Maintenu|An toàn|A salvo|잔류 확정|في أمان
+status_risk|At risk|En danger|Nguy hiểm|En riesgo|위험|في خطر
+status_down|Relegated|Relégué|Xuống hạng|Descendido|강등|هابط
+status_up|Promoted|Promu|Thăng hạng|Ascendido|승급|صاعد
+safeAt|Safe from|Maintien dès|An toàn từ|A salvo desde|잔류 기준|الأمان ابتداءً من
+nextIfWin|If we win, next opponent:|Si victoire, prochain adversaire :|Nếu thắng, đối thủ tiếp theo:|Si ganamos, próximo rival:|이기면 다음 상대:|إن فزنا، الخصم التالي:
+nextIfLose|If we lose:|Si défaite :|Nếu thua:|Si perdemos:|지면:|إن خسرنا:
+bracketHelp|Week 1 is drawn at random; then 1v2, 3v4… within each group of identical results, in draw order. Relegation and promotion count wins. Next opponents assume the current duel-point leads hold.|Semaine 1 tirée au sort ; ensuite 1 contre 2, 3 contre 4… dans chaque groupe de résultats identiques, dans l’ordre du tirage. Montée et descente comptent les victoires. Le prochain adversaire suppose que les avances actuelles en points de duel tiennent.|Tuần 1 bốc thăm ngẫu nhiên; sau đó 1 gặp 2, 3 gặp 4… trong mỗi nhóm cùng kết quả, theo thứ tự bốc thăm. Thăng/xuống hạng tính theo số trận thắng. Đối thủ tiếp theo giả định lợi thế điểm đối đầu hiện tại giữ nguyên.|Semana 1 por sorteo; luego 1 contra 2, 3 contra 4… dentro de cada grupo de resultados iguales, en orden de sorteo. Ascenso y descenso cuentan victorias. El próximo rival supone que se mantienen las ventajas actuales en puntos de duelo.|1주차는 무작위 추첨, 이후 같은 결과 그룹 안에서 추첨 순서대로 1대2, 3대4…로 대결합니다. 승급·강등은 승리 수로 정해집니다. 다음 상대는 현재 대결 점수 우세가 유지된다고 가정합니다.|الأسبوع الأول بالقرعة؛ ثم 1 ضد 2، 3 ضد 4… داخل كل مجموعة نتائج متطابقة وبترتيب القرعة. الصعود والهبوط يحتسبان بالانتصارات. الخصم التالي يفترض استمرار التقدم الحالي بنقاط المواجهة.
+results|Results|Résultats|Kết quả|Resultados|결과|النتائج
+finishedWeeksHelp|Points, days won and average score count finished weeks only.|Points, jours gagnés et score moyen ne comptent que les semaines terminées.|Điểm, ngày thắng và điểm trung bình chỉ tính các tuần đã kết thúc.|Puntos, días ganados y media solo cuentan semanas terminadas.|점수, 승리한 날, 평균 점수는 끝난 주만 계산합니다.|النقاط والأيام المكسوبة والمتوسط تحتسب الأسابيع المنتهية فقط.
+leagueGroup|Group|Groupe|Nhóm|Grupo|그룹|المجموعة
+leagueStandings|Group standings|Classement du groupe|Bảng xếp hạng nhóm|Clasificación del grupo|그룹 순위|ترتيب المجموعة
+alliance|Alliance|Alliance|Liên minh|Alianza|연맹|التحالف
+wins|Wins|Victoires|Trận thắng|Victorias|승리|الانتصارات
+weekAbbr|W|S|T|S|주|أ
+duelPoints|Duel points|Points de duel|Điểm đối đầu|Puntos de duelo|대결 점수|نقاط المواجهة
+zoneUp|Promotion zone|Zone de montée|Vùng thăng hạng|Zona de ascenso|승급 구역|منطقة الصعود
+zoneDown|Relegation zone|Zone de descente|Vùng xuống hạng|Zona de descenso|강등 구역|منطقة الهبوط
+leagueJourney|Our duels|Nos duels|Các trận của chúng ta|Nuestros duelos|우리의 대결|مواجهاتنا
+daysWon|Days won|Jours gagnés|Ngày thắng|Días ganados|승리한 날|الأيام المكسوبة
+allianceScore|Average alliance score|Score moyen d’alliance|Điểm liên minh trung bình|Media de puntos de alianza|평균 연맹 점수|متوسط نقاط التحالف
+gap|Gap|Écart|Chênh lệch|Diferencia|차이|الفارق
+won|Won|Gagné|Thắng|Ganado|승리|فوز
+lost|Lost|Perdu|Thua|Perdido|패배|خسارة
+inProgress|In progress|En cours|Đang diễn ra|En curso|진행 중|جارٍ
+allDuels|All group duels|Tous les duels du groupe|Tất cả trận trong nhóm|Todos los duelos del grupo|그룹 전체 대결|كل مواجهات المجموعة
+groupStrength|Average alliance score per week|Score moyen d’alliance par semaine|Điểm liên minh trung bình mỗi tuần|Media semanal de puntos de alianza|주간 평균 연맹 점수|متوسط نقاط التحالف أسبوعياً
+leagueMvp|Top players this league|Meilleurs joueurs de la ligue|Người chơi xuất sắc của giải|Mejores jugadores de la liga|이번 리그 최고 플레이어|أفضل لاعبي الدوري
+weeksPlayed|Weeks with a score|Semaines avec score|Tuần có điểm|Semanas con puntos|점수 있는 주|أسابيع بنقاط
+relegationGap|Wins over the relegation line|Victoires d’avance sur la descente|Số trận thắng hơn vạch xuống hạng|Victorias sobre el descenso|강등선 대비 승리 차|الانتصارات فوق خط الهبوط
+remainingWeeks|Weeks remaining|Semaines restantes|Tuần còn lại|Semanas restantes|남은 주|الأسابيع المتبقية
+leagueHistory|League history|Historique des ligues|Lịch sử giải|Historial de ligas|리그 기록|سجل الدوريات
+finalPosition|Position|Position|Vị trí|Posición|순위|المركز
+leagueEstimate|The gap to relegation counts wins only; the game also ranks by other criteria (duel points…).|L’écart avec la descente ne compte que les victoires ; le jeu départage aussi selon d’autres critères (points de duel…).|Khoảng cách xuống hạng chỉ tính số trận thắng; trò chơi còn xếp hạng theo tiêu chí khác (điểm đối đầu…).|La diferencia con el descenso solo cuenta victorias; el juego también clasifica por otros criterios (puntos de duelo…).|강등 차이는 승리 수만 계산합니다. 게임은 다른 기준(대결 점수 등)으로도 순위를 정합니다.|الفارق عن الهبوط يحسب الانتصارات فقط؛ تعتمد اللعبة أيضاً معايير أخرى (نقاط المواجهة…).
+leagueObserved|Read in game on|Lu en jeu le|Đọc trong trò chơi lúc|Leído en el juego el|게임에서 읽은 시각|قُرئ في اللعبة في
+league|League|Ligue|Giải|Liga|리그|الدوري
 leagueAbbr|L|L|G|L|리그|د
 leagueWeek|Week {w}/{len}|Semaine {w}/{len}|Tuần {w}/{len}|Semana {w}/{len}|{w}/{len}주차|الأسبوع {w}/{len}
 leagueShort|L{n} W{w}|L{n} S{w}|G{n} T{w}|L{n} S{w}|L{n} {w}주|د{n} أ{w}

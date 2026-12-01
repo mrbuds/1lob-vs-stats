@@ -11,8 +11,12 @@ from pathlib import Path
 
 PREFIX = 'window.VS_DATA = '
 CONFIG_PREFIX = 'window.VS_CONFIG = '
+LEAGUE_PREFIX = 'window.VS_LEAGUE = '
+TAGS_PREFIX = 'window.VS_TAGS = '
 DEFAULT = Path(__file__).resolve().parents[1] / 'docs/data/history.js'
 DEFAULT_CONFIG = DEFAULT.with_name('config.js')
+DEFAULT_LEAGUE = DEFAULT.with_name('league.js')
+DEFAULT_TAGS = DEFAULT.with_name('tags.js')
 TAGS = ('push', 'save')
 MAX_INT = 2**53 - 1
 PLAYER_DROP = 0.2  # warn when a week loses more than 20% of its rows
@@ -103,6 +107,60 @@ def check_structure(data, errors):
                 errors.append(f'{rw}: "daily" must be 6 scores (integer or null)')
 
 
+def check_league(data, errors):
+    """League standings and duels published by LWMap (docs/data/league.js)."""
+    import re
+    aid = re.compile(r'[0-9a-f]{32}')
+    if not isinstance(data, dict) or data.get('schema') != 1 or not isinstance(data.get('seasons'), list):
+        errors.append('league: schema must be 1 with a "seasons" list'); return
+    previous = 0
+    for s in data['seasons']:
+        if not isinstance(s, dict) or type(s.get('season')) is not int or s['season'] <= previous:
+            errors.append('league: seasons must be sorted, unique positive integers'); return
+        previous = s['season']
+        where = f'league {s["season"]}'
+        if not monday(s.get('start')): errors.append(f'{where}: start is not a Monday date')
+        weeks = s.get('weeks')
+        if type(weeks) is not int or not 1 <= weeks <= 8: errors.append(f'{where}: weeks must be 1-8'); continue
+        if not isinstance(s.get('own'), str) or not aid.fullmatch(s['own']): errors.append(f'{where}: invalid own alliance id')
+        alliances = s.get('alliances')
+        if not isinstance(alliances, list) or not alliances:
+            errors.append(f'{where}: "alliances" must be a non-empty list'); continue
+        ids = set()
+        for a in alliances:
+            if not isinstance(a, dict) or not isinstance(a.get('id'), str) or not aid.fullmatch(a['id']) or a['id'] in ids:
+                errors.append(f'{where}: invalid or duplicate alliance id'); break
+            ids.add(a['id'])
+            res = a.get('results', [])
+            if type(a.get('rank')) is not int or not isinstance(res, list) or len(res) > weeks or any(r not in (0, 1) for r in res):
+                errors.append(f'{where}: alliance {a.get("tag")!r} has an invalid rank or results'); break
+        if isinstance(s.get('own'), str) and s['own'] not in ids: errors.append(f'{where}: own alliance missing from standings')
+        duels = s.get('duels', {})
+        if not isinstance(duels, dict):
+            errors.append(f'{where}: "duels" must be an object'); continue
+        for key, pairs in duels.items():
+            if not key.isdigit() or not 1 <= int(key) <= weeks or not isinstance(pairs, list) or any(
+                    not isinstance(p, list) or len(p) != 2 or not all(isinstance(x, dict) and x.get('id') for x in p) for p in pairs):
+                errors.append(f'{where}: invalid duels for week {key}'); break
+
+
+def check_week_tags(tags, where, errors):
+    if not isinstance(tags, dict):
+        errors.append(f'{where}: week tags must be an object'); return
+    for key, value in tags.items():
+        if not monday(key): errors.append(f'{where}: week tag {key!r} is not a Monday date (YYYY-MM-DD)')
+        if not isinstance(value, dict) or value.get('tag') not in TAGS:
+            errors.append(f'{where}: week {key}: tag must be one of {", ".join(TAGS)}')
+        elif 'note' in value and not isinstance(value['note'], str):
+            errors.append(f'{where}: week {key}: note must be text')
+
+
+def compare_league(old, new, errors):
+    gone = {s.get('season') for s in old.get('seasons', []) if isinstance(s, dict)} - {s['season'] for s in new['seasons']}
+    for season in sorted(x for x in gone if x is not None):
+        errors.append(f'league {season} was removed')
+
+
 def compare(old, new, errors, warnings):
     old_weeks = {w['start']: w for w in old.get('weeks', []) if isinstance(w, dict) and 'start' in w}
     new_weeks = {w['start']: w for w in new['weeks']}
@@ -137,6 +195,9 @@ def main():
     p.add_argument('file', nargs='?', type=Path, default=DEFAULT)
     p.add_argument('--previous', type=Path, help='previous version of history.js to compare with')
     p.add_argument('--config', type=Path, default=DEFAULT_CONFIG, help='league and week tag configuration')
+    p.add_argument('--league', type=Path, default=DEFAULT_LEAGUE, help='league data published by LWMap (optional file)')
+    p.add_argument('--previous-league', type=Path, help='previous version of league.js to compare with')
+    p.add_argument('--tags', type=Path, default=DEFAULT_TAGS, help='push/save marks published by LWMap (optional file)')
     args = p.parse_args()
     errors, warnings = [], []
     try:
@@ -148,6 +209,24 @@ def main():
         check_config(parse(args.config.read_text(encoding='utf-8'), CONFIG_PREFIX), errors)
     except (OSError, ValueError) as exc:
         errors.append(f'config: unreadable ({exc})')
+    if args.tags.exists():
+        try:
+            marks = parse(args.tags.read_text(encoding='utf-8'), TAGS_PREFIX)
+            if not isinstance(marks, dict) or marks.get('schema') != 1:
+                errors.append('tags: schema must be 1')
+            else:
+                check_week_tags(marks.get('weeks'), 'tags', errors)
+        except (OSError, ValueError) as exc:
+            errors.append(f'tags: unreadable ({exc})')
+    if args.league.exists():
+        try:
+            league = parse(args.league.read_text(encoding='utf-8'), LEAGUE_PREFIX)
+            before = len(errors)
+            check_league(league, errors)
+            if len(errors) == before and args.previous_league:
+                compare_league(parse(args.previous_league.read_text(encoding='utf-8'), LEAGUE_PREFIX), league, errors)
+        except (OSError, ValueError) as exc:
+            errors.append(f'league: unreadable ({exc})')
     if not errors and args.previous:
         try:
             compare(parse(args.previous.read_text(encoding='utf-8')), data, errors, warnings)
