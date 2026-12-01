@@ -1,5 +1,19 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
-window.I18N = Object.fromEntries(`duelSecured|7 points reached: duel won|7 points atteints : duel gagné|Đã đạt 7 điểm: thắng trận|7 puntos alcanzados: duelo ganado|7점 달성: 대결 승리|تم بلوغ 7 نقاط: فوز بالمواجهة
+window.I18N = Object.fromEntries(`killsWeeksMeasured|Weeks with kill data: {n} of {len}.|Semaines avec relevés : {n} sur {len}.|Tuần có dữ liệu: {n}/{len}.|Semanas con datos: {n} de {len}.|기록 있는 주: {len}주 중 {n}주.|أسابيع بها بيانات: {n} من {len}.
+kills|Kills|Kills|Hạ gục|Bajas|처치|القتلى
+killsPerDay|Kills per day|Kills par jour|Hạ gục mỗi ngày|Bajas por día|일일 처치 수|القتلى يومياً
+killsWeekTotal|Week total|Total semaine|Tổng tuần|Total semana|주간 합계|مجموع الأسبوع
+killsAllTime|All-time|Total à vie|Tổng mọi thời gian|Histórico|누적|الإجمالي
+killsAlliance|Alliance kills|Kills de l’alliance|Hạ gục của liên minh|Bajas de la alianza|연맹 처치 수|قتلى التحالف
+killsActive|Players with kills|Joueurs avec kills|Người có hạ gục|Jugadores con bajas|처치한 플레이어|لاعبون لديهم قتلى
+killsBest|Top killer|Meilleur tueur|Hạ gục nhiều nhất|Máximo asesino|최다 처치|أعلى قاتل
+killsLastSnapshot|Last snapshot|Dernier relevé|Lần ghi gần nhất|Última lectura|최근 기록|آخر قراءة
+killsWaiting|Kills appear once two snapshots exist.|Les kills apparaîtront après le deuxième relevé.|Số hạ gục hiện sau khi có hai lần ghi.|Las bajas aparecen con dos lecturas.|두 번째 기록 이후 처치 수가 표시됩니다.|تظهر القتلى بعد قراءتين.
+killsFull|Complete week (reset to reset).|Semaine complète (reset à reset).|Tuần đầy đủ (từ reset đến reset).|Semana completa (de reinicio a reinicio).|전체 주간(초기화~초기화).|أسبوع كامل (من إعادة الضبط إلى التالية).
+killsPartial|Partial week: from {from} to {to}.|Semaine partielle : du {from} au {to}.|Tuần chưa đủ: từ {from} đến {to}.|Semana parcial: de {from} a {to}.|부분 주간: {from} ~ {to}.|أسبوع جزئي: من {from} إلى {to}.
+killsHelp|A day is the difference between two snapshots taken after each 02:00 UTC reset. ~ means a snapshot was taken more than 1 h late. — means not measured.|Un jour est la différence entre les relevés pris après chaque reset de 02:00 UTC. ~ : un relevé a été pris plus d’1 h en retard. — : non mesuré.|Mỗi ngày là hiệu giữa hai lần ghi sau reset 02:00 UTC. ~: ghi trễ hơn 1 giờ. —: chưa đo.|Un día es la diferencia entre lecturas tomadas tras cada reinicio de las 02:00 UTC. ~: lectura con más de 1 h de retraso. —: sin medir.|하루는 매일 02:00 UTC 초기화 후 두 기록의 차이입니다. ~: 1시간 이상 늦은 기록. —: 미측정.|اليوم هو الفرق بين قراءتين بعد إعادة الضبط 02:00 UTC. ~: قراءة متأخرة أكثر من ساعة. —: غير مقاس.
+killsApproxHelp|A snapshot was taken more than 1 h after the reset.|Un relevé a été pris plus d’1 h après le reset.|Một lần ghi trễ hơn 1 giờ sau reset.|Una lectura se tomó más de 1 h después del reinicio.|초기화 후 1시간 이상 지난 기록입니다.|أُخذت قراءة بعد أكثر من ساعة من إعادة الضبط.
+duelSecured|7 points reached: duel won|7 points atteints : duel gagné|Đã đạt 7 điểm: thắng trận|7 puntos alcanzados: duelo ganado|7점 달성: 대결 승리|تم بلوغ 7 نقاط: فوز بالمواجهة
 duelMissing|{n} points to go (7 to win)|Encore {n} points (7 pour gagner)|Còn {n} điểm (cần 7 để thắng)|Faltan {n} puntos (7 para ganar)|{n}점 남음 (7점이면 승리)|تبقى {n} نقاط (7 للفوز)
 drawPosition|Draw|Tirage|Bốc thăm|Sorteo|추첨|القرعة
 drawPositionHelp|Week-1 draw position; it orders every later pairing.|Position du tirage de la semaine 1 ; elle ordonne tous les appariements suivants.|Vị trí bốc thăm tuần 1; quyết định thứ tự ghép cặp sau đó.|Posición del sorteo de la semana 1; ordena los emparejamientos siguientes.|1주차 추첨 순서이며 이후 모든 대진 순서를 정합니다.|موقع القرعة في الأسبوع الأول؛ يحدد ترتيب المواجهات التالية.
@@ -45,6 +59,7 @@ leagueWeek|Week {w}/{len}|Semaine {w}/{len}|Tuần {w}/{len}|Semana {w}/{len}|{w
 leagueShort|L{n} W{w}|L{n} S{w}|G{n} T{w}|L{n} S{w}|L{n} {w}주|د{n} أ{w}
 currentLeague|Current league|Ligue en cours|Giải hiện tại|Liga actual|현재 리그|الدوري الحالي
 prevLeague|Previous league|Ligue précédente|Giải trước|Liga anterior|이전 리그|الدوري السابق
+weekStrategy|Week strategy|Stratégie des semaines|Chiến lược tuần|Estrategia semanal|주간 전략|استراتيجية الأسبوع
 tagPush|Push weeks|Semaines push|Tuần push|Semanas push|푸시 주간|أسابيع الدفع
 tagSave|Save weeks|Semaines save|Tuần save|Semanas save|세이브 주간|أسابيع الادخار
 push|Push|Push|Push|Push|푸시|دفع

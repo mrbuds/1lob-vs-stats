@@ -32,6 +32,9 @@ jobs:
           if [ -n "$BEFORE" ] && git show "$BEFORE:docs/data/league.js" > "$RUNNER_TEMP/previous-league.js" 2>/dev/null; then
             prev_args+=(--previous-league "$RUNNER_TEMP/previous-league.js")
           fi
+          if [ -n "$BEFORE" ] && git show "$BEFORE:docs/data/kills.js" > "$RUNNER_TEMP/previous-kills.js" 2>/dev/null; then
+            prev_args+=(--previous-kills "$RUNNER_TEMP/previous-kills.js")
+          fi
           python3 tools/validate_history.py docs/data/history.js "${prev_args[@]}"
 
   deploy:

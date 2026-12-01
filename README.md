@@ -55,6 +55,10 @@ window.VS_LEAGUE = {"schema": 1, "seasons": [{
 - The League tab shows our duels (duel points, 7 of 13 win a duel; next opponent for each own result, assuming current point leads hold), the group standings with draw slot and status (safe / at risk / relegated / promoted), duel points, days won and average alliance score (finished weeks only), group strength, top players over the league weeks, every duel of the group and the league history.
 - Validation refuses an invalid `league.js` or a league removed from it.
 
+## Kill tracking (`docs/data/kills.js`)
+
+LWMap (`lwmap/modules/vs/vs_kills.py`) takes one snapshot of every current member's all-time kill counter per game day, 2 minutes after the 02:00 UTC reset or as soon as the game and LWMap run (the game's member list request, `AlRank`, as used by its War Report). It is kept in `progression.sqlite3` (`vs_kill_snapshots`) and published with the other files. Kills of day D are the D+1 snapshot minus the D snapshot; a week runs from its Monday snapshot to the next Monday's. A day without both snapshots is not measured; days using a snapshot taken more than 1 h late are marked `~`. Published days are never rewritten (the validation refuses it).
+
 ## Statistical definitions
 
 - The week is identified by its Monday date; daily observations are Monday–Saturday. Official weekly scores are independent of the sum of daily observations. Missing values are not zeros. No missing weekly score is reconstructed.

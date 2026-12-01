@@ -21,6 +21,13 @@
 .sheet-league.tag-save,.week-tag.tag-save{background:rgba(119,169,255,.18);border-color:#4f6fa8;color:#9dc0ff}
 .week-tag{display:inline-block;border:1px solid;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;vertical-align:middle}
 .sheet-league-info{font-size:12px;font-weight:500;color:var(--muted);margin-inline-start:8px}
+.week-legend{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:12px;margin:-4px 0 8px}
+.week-legend-title{font-weight:600}
+.week-legend-entry{display:inline-flex;align-items:center;gap:5px;color:var(--text);white-space:nowrap}
+.week-legend-swatch{display:inline-block;width:14px;height:7px;border-radius:2px;background:currentColor}
+.week-legend-swatch.tag-push{color:#f2bb73}
+.week-legend-swatch.tag-save{color:#77a9ff}
+.week-legend-outline .week-legend-swatch{height:10px;background:transparent;border:2px solid currentColor}
 /* League tab */
 .league-tag{display:inline-block;min-width:38px;font-weight:700;color:var(--accent)}
 .league-table td,.league-table th{white-space:nowrap}.center{text-align:center}.num{text-align:end;font-variant-numeric:tabular-nums}
@@ -42,3 +49,4 @@ button.link{background:none;border:0;padding:0;color:var(--accent);cursor:pointe
 .status-safe{color:#9ff0d2;border-color:#2f7d64;background:rgba(47,125,100,.18)}.status-risk{color:#f2d073;border-color:#8a7230;background:rgba(138,114,48,.18)}
 .status-down{color:#ffb3bd;border-color:#7d3341;background:rgba(125,51,65,.2)}.status-up{color:#9dc0ff;border-color:#4f6fa8;background:rgba(79,111,168,.2)}
 .duel-next{font-size:12px;line-height:1.7;margin:0}
+.kill-approx{color:#f2d073}

@@ -13,10 +13,12 @@ PREFIX = 'window.VS_DATA = '
 CONFIG_PREFIX = 'window.VS_CONFIG = '
 LEAGUE_PREFIX = 'window.VS_LEAGUE = '
 TAGS_PREFIX = 'window.VS_TAGS = '
+KILLS_PREFIX = 'window.VS_KILLS = '
 DEFAULT = Path(__file__).resolve().parents[1] / 'docs/data/history.js'
 DEFAULT_CONFIG = DEFAULT.with_name('config.js')
 DEFAULT_LEAGUE = DEFAULT.with_name('league.js')
 DEFAULT_TAGS = DEFAULT.with_name('tags.js')
+DEFAULT_KILLS = DEFAULT.with_name('kills.js')
 TAGS = ('push', 'save')
 MAX_INT = 2**53 - 1
 PLAYER_DROP = 0.2  # warn when a week loses more than 20% of its rows
@@ -144,6 +146,34 @@ def check_league(data, errors):
                 errors.append(f'{where}: invalid duels for week {key}'); break
 
 
+def check_kills(data, errors):
+    """Daily member kill snapshots published by LWMap (docs/data/kills.js)."""
+    if not isinstance(data, dict) or data.get('schema') != 1 or not isinstance(data.get('snapshots'), list):
+        errors.append('kills: schema must be 1 with a "snapshots" list'); return
+    previous = ''
+    for s in data['snapshots']:
+        day = s.get('day') if isinstance(s, dict) else None
+        try:
+            dt.date.fromisoformat(day)
+        except (TypeError, ValueError):
+            errors.append('kills: snapshot with an invalid day'); return
+        if day <= previous:
+            errors.append(f'kills: day {day}: snapshots are not sorted or duplicated'); return
+        previous = day
+        kills = s.get('kills')
+        if type(s.get('at')) is not int or not isinstance(kills, dict) or not kills:
+            errors.append(f'kills: day {day}: "at" and a non-empty "kills" object are required'); return
+        if not all(uid.isdigit() and score(v) for uid, v in kills.items()):
+            errors.append(f'kills: day {day}: invalid player id or counter')
+
+
+def compare_kills(old, new, errors):
+    published = {s['day']: s for s in new['snapshots']}
+    for s in old.get('snapshots', []):
+        if published.get(s['day']) != s:
+            errors.append(f'kills: day {s["day"]} was removed or modified')
+
+
 def check_week_tags(tags, where, errors):
     if not isinstance(tags, dict):
         errors.append(f'{where}: week tags must be an object'); return
@@ -198,6 +228,8 @@ def main():
     p.add_argument('--league', type=Path, default=DEFAULT_LEAGUE, help='league data published by LWMap (optional file)')
     p.add_argument('--previous-league', type=Path, help='previous version of league.js to compare with')
     p.add_argument('--tags', type=Path, default=DEFAULT_TAGS, help='push/save marks published by LWMap (optional file)')
+    p.add_argument('--kills', type=Path, default=DEFAULT_KILLS, help='daily kill snapshots published by LWMap (optional file)')
+    p.add_argument('--previous-kills', type=Path, help='previous version of kills.js to compare with')
     args = p.parse_args()
     errors, warnings = [], []
     try:
@@ -218,6 +250,15 @@ def main():
                 check_week_tags(marks.get('weeks'), 'tags', errors)
         except (OSError, ValueError) as exc:
             errors.append(f'tags: unreadable ({exc})')
+    if args.kills.exists():
+        try:
+            counters = parse(args.kills.read_text(encoding='utf-8'), KILLS_PREFIX)
+            before = len(errors)
+            check_kills(counters, errors)
+            if len(errors) == before and args.previous_kills:
+                compare_kills(parse(args.previous_kills.read_text(encoding='utf-8'), KILLS_PREFIX), counters, errors)
+        except (OSError, ValueError) as exc:
+            errors.append(f'kills: unreadable ({exc})')
     if args.league.exists():
         try:
             league = parse(args.league.read_text(encoding='utf-8'), LEAGUE_PREFIX)
