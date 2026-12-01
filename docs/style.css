@@ -13,3 +13,11 @@
 
 /* Leave more horizontal space for the full chronological daily history. */
 @media(min-width:1000px){.profile-daily-panels{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+/* Leagues and week tags */
+.sheet-calendar-grid{grid-template-columns:repeat(7,minmax(0,1fr)) minmax(28px,.9fr)}
+.sheet-league{height:31px;display:grid;place-items:center;font-size:10px;color:var(--muted);border-radius:4px;border:1px solid transparent;font-variant-numeric:tabular-nums}
+.sheet-league.start{border-top-color:#5b6f88;color:var(--text)}
+.sheet-league.tag-push,.week-tag.tag-push{background:rgba(242,187,115,.18);border-color:#a5794a;color:#f2bb73}
+.sheet-league.tag-save,.week-tag.tag-save{background:rgba(119,169,255,.18);border-color:#4f6fa8;color:#9dc0ff}
+.week-tag{display:inline-block;border:1px solid;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600;vertical-align:middle}
+.sheet-league-info{font-size:12px;font-weight:500;color:var(--muted);margin-inline-start:8px}

@@ -10,15 +10,51 @@ import argparse, datetime as dt, json, os, sys
 from pathlib import Path
 
 PREFIX = 'window.VS_DATA = '
+CONFIG_PREFIX = 'window.VS_CONFIG = '
 DEFAULT = Path(__file__).resolve().parents[1] / 'docs/data/history.js'
+DEFAULT_CONFIG = DEFAULT.with_name('config.js')
+TAGS = ('push', 'save')
 MAX_INT = 2**53 - 1
 PLAYER_DROP = 0.2  # warn when a week loses more than 20% of its rows
 
 
-def parse(text):
-    if not text.startswith(PREFIX) or not text.rstrip().endswith(';'):
-        raise ValueError(f'file must start with {PREFIX!r} and end with ";"')
-    return json.loads(text[len(PREFIX):].rstrip()[:-1])
+def parse(text, prefix=PREFIX):
+    if not text.startswith(prefix) or not text.rstrip().endswith(';'):
+        raise ValueError(f'file must start with {prefix!r} and end with ";"')
+    return json.loads(text[len(prefix):].rstrip()[:-1])
+
+
+def monday(value):
+    try:
+        d = dt.date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return False
+    return d.weekday() == 0
+
+
+def check_config(cfg, errors):
+    """League cycle and push/save week tags, edited by hand in docs/data/config.js."""
+    if not isinstance(cfg, dict):
+        errors.append('config: must be an object'); return
+    league = cfg.get('league')
+    if not isinstance(league, dict):
+        errors.append('config: "league" must be an object')
+    else:
+        starts = league.get('starts')
+        if not isinstance(starts, list) or not starts or not all(monday(s) for s in starts):
+            errors.append('config: league.starts must be a non-empty list of Monday dates (YYYY-MM-DD)')
+        weeks = league.get('weeks')
+        if type(weeks) is not int or weeks < 1:
+            errors.append('config: league.weeks must be a positive integer')
+    tags = cfg.get('weekTags', {})
+    if not isinstance(tags, dict):
+        errors.append('config: "weekTags" must be an object'); return
+    for key, value in tags.items():
+        if not monday(key): errors.append(f'config: week tag {key!r} is not a Monday date (YYYY-MM-DD)')
+        if not isinstance(value, dict) or value.get('tag') not in TAGS:
+            errors.append(f'config: week {key}: tag must be one of {", ".join(TAGS)}')
+        elif 'note' in value and not isinstance(value['note'], str):
+            errors.append(f'config: week {key}: note must be text')
 
 
 def score(v):
@@ -100,6 +136,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('file', nargs='?', type=Path, default=DEFAULT)
     p.add_argument('--previous', type=Path, help='previous version of history.js to compare with')
+    p.add_argument('--config', type=Path, default=DEFAULT_CONFIG, help='league and week tag configuration')
     args = p.parse_args()
     errors, warnings = [], []
     try:
@@ -107,14 +144,18 @@ def main():
     except (OSError, ValueError) as exc:
         report([f'unreadable data: {exc}'], [], 'Validation failed.'); return 1
     check_structure(data, errors)
+    try:
+        check_config(parse(args.config.read_text(encoding='utf-8'), CONFIG_PREFIX), errors)
+    except (OSError, ValueError) as exc:
+        errors.append(f'config: unreadable ({exc})')
     if not errors and args.previous:
         try:
             compare(parse(args.previous.read_text(encoding='utf-8')), data, errors, warnings)
         except (OSError, ValueError) as exc:
             warnings.append(f'previous version not comparable: {exc}')
     weeks = data.get('weeks') if isinstance(data, dict) else None
-    info = (f'{len(weeks)} weeks, {weeks[0]["start"]} to {weeks[-1]["start"]}, '
-            f'{len(weeks[-1]["rows"])} players in the latest week.') if not errors else 'Validation failed.'
+    info = 'Validation failed.' if errors else (f'{len(weeks)} weeks, {weeks[0]["start"]} to {weeks[-1]["start"]}, '
+            f'{len(weeks[-1]["rows"])} players in the latest week.')
     report(errors, warnings, info)
     return 1 if errors else 0
 

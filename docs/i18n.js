@@ -1,5 +1,16 @@
 // English | French | Vietnamese | Spanish | Korean | Arabic
-window.I18N = Object.fromEntries(`distRange|Min–max|Min–max|Thấp nhất–cao nhất|Mín–máx|최소–최대|الأدنى–الأعلى
+window.I18N = Object.fromEntries(`league|League|Ligue|Giải|Liga|리그|الدوري
+leagueAbbr|L|L|G|L|리그|د
+leagueWeek|Week {w}/{len}|Semaine {w}/{len}|Tuần {w}/{len}|Semana {w}/{len}|{w}/{len}주차|الأسبوع {w}/{len}
+leagueShort|L{n} W{w}|L{n} S{w}|G{n} T{w}|L{n} S{w}|L{n} {w}주|د{n} أ{w}
+currentLeague|Current league|Ligue en cours|Giải hiện tại|Liga actual|현재 리그|الدوري الحالي
+prevLeague|Previous league|Ligue précédente|Giải trước|Liga anterior|이전 리그|الدوري السابق
+tagPush|Push weeks|Semaines push|Tuần push|Semanas push|푸시 주간|أسابيع الدفع
+tagSave|Save weeks|Semaines save|Tuần save|Semanas save|세이브 주간|أسابيع الادخار
+push|Push|Push|Push|Push|푸시|دفع
+save|Save|Save|Save|Save|세이브|ادخار
+leagueTotals|Weekly totals by league|Totaux hebdo par ligue|Tổng tuần theo giải|Totales semanales por liga|리그별 주간 합계|المجاميع الأسبوعية حسب الدوري
+distRange|Min–max|Min–max|Thấp nhất–cao nhất|Mín–máx|최소–최대|الأدنى–الأعلى
 distMiddle|Middle 50% (P25–P75)|50 % centraux (P25–P75)|50% ở giữa (P25–P75)|50 % central (P25–P75)|중앙 50% (P25–P75)|الـ50٪ الوسطى (P25–P75)
 distMin|Minimum|Minimum|Thấp nhất|Mínimo|최소|الحد الأدنى
 distMax|Maximum|Maximum|Cao nhất|Máximo|최대|الحد الأعلى

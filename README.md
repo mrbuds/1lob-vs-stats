@@ -16,6 +16,24 @@ After publishing, run `powershell -ExecutionPolicy Bypass -File .\update.ps1` an
 
 Every push to `main` runs `.github/workflows/deploy.yml`: `tools/validate_history.py` checks `docs/data/history.js` (format, Monday-dated sorted weeks, unique player IDs, integer scores) and compares it with the previous version. A removed week or invalid data fails the run and the site is not deployed; the previous version stays online and GitHub emails a failure notice. A sharp drop in players or a change to an older week only produces a warning. Requires GitHub Pages source set to "GitHub Actions". Run locally with `python tools/validate_history.py [--previous old.js]`.
 
+## Leagues and week tags
+
+`docs/data/config.js` is edited by hand by the repository owner (on GitHub: open the file, click the pencil, commit). LWMap never writes it.
+
+```js
+window.VS_CONFIG = {
+  "league": {"starts": ["2026-10-19"], "weeks": 4},
+  "weekTags": {
+    "2026-11-16": {"tag": "push", "note": "optional comment"},
+    "2026-11-23": {"tag": "save"}
+  }
+};
+```
+
+- `league.starts`: Monday of a league start. Leagues then repeat every `weeks` weeks. Add another date only if the cycle is reset (for example after a season break). Leagues are numbered from the first start.
+- `weekTags`: Monday of the week → `push` or `save`, with an optional note. Keep the JSON valid (double quotes, no trailing comma); the validation workflow refuses an invalid file and the site keeps its previous version.
+- The dashboard shows league/week numbers in the calendar, table titles, chart axes and player history, shades tagged weeks on weekly charts, adds a "Weekly totals by league" chart, and offers Current league, Previous league, Push weeks and Save weeks shortcuts. Tags never change how scores are computed.
+
 ## Statistical definitions
 
 - The week is identified by its Monday date; daily observations are Monday–Saturday. Official weekly scores are independent of the sum of daily observations. Missing values are not zeros. No missing weekly score is reconstructed.
