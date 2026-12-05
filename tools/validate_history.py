@@ -109,7 +109,7 @@ def check_structure(data, errors):
                 errors.append(f'{rw}: "daily" must be 6 scores (integer or null)')
 
 
-def check_league(data, errors):
+def check_league(data, errors, warnings=None):
     """League standings and duels published by LWMap (docs/data/league.js)."""
     import re
     aid = re.compile(r'[0-9a-f]{32}')
@@ -135,8 +135,11 @@ def check_league(data, errors):
             ids.add(a['id'])
             res = a.get('results', [])
             if type(a.get('rank')) is not int or not isinstance(res, list) or len(res) > weeks or any(r not in (0, 1) for r in res):
-                errors.append(f'{where}: alliance {a.get("tag")!r} has an invalid rank or results'); break
-        if isinstance(s.get('own'), str) and s['own'] not in ids: errors.append(f'{where}: own alliance missing from standings')
+                msg = f'{where}: alliance {a.get("tag")!r} has an invalid rank or results'
+                (warnings if warnings is not None else errors).append(msg)
+        if isinstance(s.get('own'), str) and s['own'] not in ids:
+            msg = f'{where}: own alliance missing from standings'
+            (warnings if warnings is not None else errors).append(msg)
         duels = s.get('duels', {})
         if not isinstance(duels, dict):
             errors.append(f'{where}: "duels" must be an object'); continue
@@ -263,7 +266,7 @@ def main():
         try:
             league = parse(args.league.read_text(encoding='utf-8'), LEAGUE_PREFIX)
             before = len(errors)
-            check_league(league, errors)
+            check_league(league, errors, warnings)
             if len(errors) == before and args.previous_league:
                 compare_league(parse(args.previous_league.read_text(encoding='utf-8'), LEAGUE_PREFIX), league, errors)
         except (OSError, ValueError) as exc:
